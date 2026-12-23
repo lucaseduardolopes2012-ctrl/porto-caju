@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: porto-caju-salas
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./servidor/Dockerfile
+    dockerContext: ./servidor
+    buildFilter:
+      paths:
+        - servidor/**
