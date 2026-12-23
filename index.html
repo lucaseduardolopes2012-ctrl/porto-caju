@@ -17,7 +17,7 @@ h1{font:400 clamp(52px,13vw,150px)/.88 CE,"Arial Narrow",sans-serif;margin:0;tex
 <div id="abre"><h1>Porto<br>Caju</h1><div id="txt" role="status">Baixando o jogo</div><div id="bar"><i></i></div></div>
 <script>
 // Os arquivos grandes vêm comprimidos e em partes; aqui eles são juntados e abertos.
-const PARTES={"index.wasm": ["motor1.bin"], "index.pck": ["dados1.bin", "dados2.bin", "dados3.bin"]},TOTAL=77101013;let baixado=0;
+const PARTES={"index.wasm": ["motor1.bin"], "index.pck": ["dados1.bin", "dados2.bin", "dados3.bin"]},TOTAL=77609190;let baixado=0;
 const txt=document.getElementById('txt'),bar=document.querySelector('#bar i'),busca=window.fetch.bind(window);
 const falha=m=>{txt.textContent=m};
 async function* pedacos(L){for(const n of L){let ok=false;for(let t=0;t<4&&!ok;t++){try{const r=await busca(n);if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer());baixado+=b.length;yield b;ok=true}catch(e){if(t===3)throw e;await new Promise(r=>setTimeout(r,900*(t+1)))}}}}
@@ -27,7 +27,7 @@ window.fetch=(u,o)=>{const k=String(u&&u.url||u).split('?')[0].split('/').pop(),
 </script>
 <script src="index.js"></script>
 <script>
-const engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":78650368,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
+const engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":79154160,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),falta=Engine.getMissingFeatures({threads:false});
 if(!window.DecompressionStream)falha('Este navegador é antigo demais para o jogo. Atualize o Chrome ou o Safari e abra de novo.');
 else if(falta.length)falha('Este navegador não tem o que o jogo precisa (WebGL 2). Tente no Chrome atualizado.');
 else engine.startGame({onProgress(a,b){const p=b>0?a/b:baixado/TOTAL;bar.style.width=Math.min(100,p*100)+'%';txt.textContent=p>=.995?'Montando o porto':'Baixando o jogo: '+Math.floor(p*100)+'%'}})
