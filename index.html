@@ -17,7 +17,7 @@ h1{font:400 clamp(52px,13vw,150px)/.88 CE,"Arial Narrow",sans-serif;margin:0;tex
 <div id="abre"><h1>Porto<br>Caju</h1><div id="txt" role="status">Baixando o jogo</div><div id="bar"><i></i></div></div>
 <script>
 // Os arquivos grandes vêm comprimidos e em partes; aqui eles são juntados e abertos.
-const PARTES={"index.wasm": ["motor1.bin"], "index.pck": ["dados1.bin", "dados2.bin", "dados3.bin", "dados4.bin", "dados5.bin", "dados6.bin"]},TOTAL=139370912;let baixado=0;
+const PARTES={"index.wasm": ["motor1.bin"], "index.pck": ["dados1.bin", "dados2.bin", "dados3.bin", "dados4.bin", "dados5.bin", "dados6.bin"]},TOTAL=139370906;let baixado=0;
 const txt=document.getElementById('txt'),bar=document.querySelector('#bar i'),busca=window.fetch.bind(window);
 const falha=m=>{txt.textContent=m};
 window.etapa=(p,t)=>{bar.style.width=Math.min(100,p*100)+'%';txt.textContent=t+': '+Math.floor(p*100)+'%'};window.pronto=()=>document.getElementById('abre')?.remove();
